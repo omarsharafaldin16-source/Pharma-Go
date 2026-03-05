@@ -1,0 +1,156 @@
+// src/App.js
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [user, setUser] = useState(null);
+  const [username, setUsername] = useState("");
+  const [pharmacy, setPharmacy] = useState("");
+  const [address, setAddress] = useState("");
+  const [medicines, setMedicines] = useState([]);
+  const [newMedicine, setNewMedicine] = useState({
+    name: "",
+    quantity: "",
+    expiry: "",
+    discount: "",
+    pharmacyName: "",
+    pharmacyAddress: "",
+  });
+  const [currentPage, setCurrentPage] = useState("Login");
+
+  const handleLogin = () => {
+    if (username && pharmacy && address) {
+      setUser({ username, pharmacy, address });
+      setCurrentPage("Home");
+    } else {
+      alert("من فضلك املأ كل الحقول");
+    }
+  };
+
+  const handleAddMedicine = () => {
+    if (
+      newMedicine.name &&
+      newMedicine.quantity &&
+      newMedicine.expiry &&
+      newMedicine.discount &&
+      newMedicine.pharmacyName &&
+      newMedicine.pharmacyAddress
+    ) {
+      setMedicines([newMedicine, ...medicines]);
+      setNewMedicine({
+        name: "",
+        quantity: "",
+        expiry: "",
+        discount: "",
+        pharmacyName: "",
+        pharmacyAddress: "",
+      });
+      setCurrentPage("Home");
+    } else {
+      alert("من فضلك املأ كل الحقول");
+    }
+  };
+
+  if (currentPage === "Login") {
+    return (
+      <div className="container">
+        <h2>تسجيل حساب صيدلية</h2>
+        <input
+          placeholder="اسم المستخدم"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+        <input
+          placeholder="اسم الصيدلية"
+          value={pharmacy}
+          onChange={(e) => setPharmacy(e.target.value)}
+        />
+        <input
+          placeholder="عنوان الصيدلية"
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+        />
+        <button onClick={handleLogin}>تسجيل / دخول</button>
+      </div>
+    );
+  }
+
+  if (currentPage === "Home") {
+    return (
+      <div className="container">
+        <h2>مرحبًا {user.username}</h2>
+        <button onClick={() => setCurrentPage("AddMedicine")}>
+          إضافة دواء جديد
+        </button>
+        {medicines.length === 0 ? (
+          <p>لا يوجد أدوية حالياً</p>
+        ) : (
+          <div className="medList">
+            {medicines.map((item, index) => (
+              <div key={index} className="card">
+                <h3>{item.name}</h3>
+                <p>الكمية: {item.quantity}</p>
+                <p>الصلاحية: {item.expiry}</p>
+                <p>الخصم: {item.discount}%</p>
+                <p>صيدلية: {item.pharmacyName}</p>
+                <p>العنوان: {item.pharmacyAddress}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (currentPage === "AddMedicine") {
+    return (
+      <div className="container">
+        <h2>إضافة دواء جديد</h2>
+        <input
+          placeholder="اسم الدواء"
+          value={newMedicine.name}
+          onChange={(e) => setNewMedicine({ ...newMedicine, name: e.target.value })}
+        />
+        <input
+          placeholder="الكمية"
+          value={newMedicine.quantity}
+          onChange={(e) =>
+            setNewMedicine({ ...newMedicine, quantity: e.target.value })
+          }
+        />
+        <input
+          placeholder="الصلاحية"
+          value={newMedicine.expiry}
+          onChange={(e) => setNewMedicine({ ...newMedicine, expiry: e.target.value })}
+        />
+        <input
+          placeholder="الخصم (%)"
+          value={newMedicine.discount}
+          onChange={(e) =>
+            setNewMedicine({ ...newMedicine, discount: e.target.value })
+          }
+        />
+        <input
+          placeholder="اسم الصيدلية"
+          value={newMedicine.pharmacyName}
+          onChange={(e) =>
+            setNewMedicine({ ...newMedicine, pharmacyName: e.target.value })
+          }
+        />
+        <input
+          placeholder="عنوان الصيدلية"
+          value={newMedicine.pharmacyAddress}
+          onChange={(e) =>
+            setNewMedicine({ ...newMedicine, pharmacyAddress: e.target.value })
+          }
+        />
+        <button onClick={handleAddMedicine}>إضافة الدواء</button>
+        <button onClick={() => setCurrentPage("Home")}>عودة للرئيسية</button>
+      </div>
+    );
+  }
+
+  return null;
+}
+
+export default App;
